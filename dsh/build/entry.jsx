@@ -2,7 +2,46 @@ import App from '../../webview-ui/src/App'
 import {Source,createFeed} from './feed.js'
 import {createPortal} from 'react-dom'
 const id='film-graph-resources'
+const sizeKey=id+'.dock-height'
+function ResizeHandle({box,height,setHeight}){
+  const drag=React.useRef(null)
+  const clamp=value=>Math.max(130,Math.min(Math.round(innerHeight*.7),Math.round(value)))
+  function resize(value){
+    setHeight(value==null?null:clamp(value))
+  }
+  function finish(){
+    const d=drag.current
+    if(!d)return
+    cancelAnimationFrame(d.frame);drag.current=null
+    delete box.current.dataset.dragging
+    if(d.next!=null){box.current.style.height=d.next+'px';resize(d.next)}
+    box.current.dispatchEvent(new Event('fg-end'))
+  }
+  React.useEffect(()=>()=>cancelAnimationFrame(drag.current?.frame),[])
+  React.useEffect(()=>{
+    try{if(height===null)localStorage.removeItem(sizeKey);else localStorage.setItem(sizeKey,String(height))}catch{}
+  },[height])
+  return <div className="fgGrip" role="separator" aria-label="Graph height" aria-orientation="horizontal" tabIndex={0}
+    title="ลากขึ้นเพื่อขยาย ลากลงเพื่อย่อ · ดับเบิลคลิกเพื่อคืนขนาดเดิม"
+    onPointerDown={e=>{
+      if(e.button!==0||!e.isPrimary)return
+      e.currentTarget.setPointerCapture(e.pointerId)
+      box.current.dataset.dragging='true'
+      drag.current={id:e.pointerId,y:e.clientY,h:box.current.offsetHeight}
+    }}
+    onPointerMove={e=>{const d=drag.current;if(d?.id!==e.pointerId)return
+      d.next=clamp(d.h+d.y-e.clientY)
+      if(!d.frame)d.frame=requestAnimationFrame(()=>{d.frame=0;box.current.style.height=d.next+'px'})
+    }}
+    onLostPointerCapture={finish} onDoubleClick={()=>resize(null)}
+    onKeyDown={e=>{
+      if(!['ArrowUp','ArrowDown','Home'].includes(e.key))return
+      e.preventDefault();e.stopPropagation()
+      resize(e.key==='Home'?null:box.current.offsetHeight+(e.key==='ArrowUp'?16:-16))
+    }}/>
+}
 function Graph({small=false,useSessions,useWorkspaces}){
+  const [height,setHeight]=React.useState(()=>{try{return Number(localStorage.getItem(sizeKey))||null}catch{return null}})
   const sid=useSessions(s=>{
     let row=Object.values(s.byId).find(r=>r?.retainedBy?.mainView>0)
     const seen=new Set()
@@ -18,15 +57,11 @@ function Graph({small=false,useSessions,useWorkspaces}){
   React.useEffect(()=>feed?.subscribe(()=>setStatus({feed,label:feed.label,ok:!!feed.current})),[feed])
   const active=feed&&status?.feed===feed?status:null
   const box=React.useRef(null)
-  React.useEffect(()=>{
-    const observer=new ResizeObserver(()=>window.dispatchEvent(new Event('resize')))
-    observer.observe(box.current)
-    return ()=>observer.disconnect()
-  },[])
-  return <div ref={box} style={{height:small?'min(36vh, 400px)':'100%',width:'100%',minHeight:0}}>
+  return <div data-fg-box="" ref={box} style={{height:small?(height??'min(36vh, 400px)'):'100%',maxHeight:small?'70vh':undefined,width:'100%',minHeight:0}}>
     <style>{STYLE}</style>
+    {small&&<ResizeHandle box={box} height={height} setHeight={setHeight}/>}
     <div style={{fontSize:11,padding:'3px 10px',height:22,boxSizing:'border-box',whiteSpace:'nowrap',overflow:'hidden',textOverflow:'ellipsis'}}>{active?.label||'Connecting…'}{ws?.title?' · '+ws.title:''}</div>
-    <div className={small?'filmSmall':''} style={{height:'calc(100% - 22px)'}}>{active?.ok&&<Source.Provider value={feed}><App key={key}/></Source.Provider>}</div>
+    <div className={small?'filmSmall':''} style={{height:small?'calc(100% - 34px)':'calc(100% - 22px)'}}>{active?.ok&&<Source.Provider value={feed}><App key={key}/></Source.Provider>}</div>
   </div>
 }
 function Sidebar({useSessions,useWorkspaces}){
