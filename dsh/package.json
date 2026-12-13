@@ -1,0 +1,7 @@
+{
+  "name":"@film6912/dsh-graph-resources", "version":"1.0.0", "private":true, "type":"module",
+  "description":"Graph Resources · CPU, RAM, NVIDIA GPU and storage monitor",
+  "engines":{"dsh":"^0.3.0-rc.1"},
+  "exports":{".":"./index.js","./client":"./client.js"},
+  "dsh":{"bundle":{"patch":"./cordis.patch.yml"},"client":{"platform":"web","immediately":true,"inject":["@deepseek-ai/dsh-client-ui-sidebar"]}}
+}

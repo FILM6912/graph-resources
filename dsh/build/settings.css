@@ -1,0 +1,26 @@
+.fgSettings{position:fixed;inset:0;margin:auto;width:min(454px,calc(100vw - 28px));max-height:88dvh;padding:0;background:var(--bg-popup);color:var(--text-primary);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-lg);font:inherit;overflow:hidden;font-variant-numeric:tabular-nums}
+.fgSettings[open]{display:flex;flex-direction:column}
+.fgSettings::backdrop{background:#04070d88}
+.fgSettings button{color:inherit;font:inherit;border:0;background:none;cursor:pointer;border-radius:6px}
+.fgSettings :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.fgTop,.fgField,.fgSwitch,.fgDisk>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fgTop{padding:15px 18px 10px 22px;font-size:16px}
+.fgTop button{font-size:23px;width:30px;height:30px;color:var(--text-secondary);line-height:1}
+.fgTop button:hover,.fgSwitch:hover{background:var(--bg-card-hover)}
+.fgTabs{margin:0 20px 4px;display:flex;background:var(--bg-input);border-radius:9px;padding:3px;gap:3px}
+.fgTabs button{flex:1;padding:7px 0;font-weight:500;color:var(--text-secondary)}
+.fgTabs button[aria-pressed=true]{color:var(--text-primary);background:var(--bg-card-hover);box-shadow:var(--shadow-sm)}
+.fgContent{padding:4px 22px 18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.fgDisk{padding:14px 0 10px}.fgDisk+.fgDisk{border-top:1px solid var(--border)}
+.fgDisk b{font:600 14px var(--font-mono);min-width:32px;overflow-wrap:anywhere}
+.fgDisk span,.fgDisk small{color:var(--text-secondary);font-size:12px}
+.fgDisk strong{margin-left:auto}.fgDisk [role=meter]{height:7px;margin:9px 0 5px;background:var(--border);border-radius:6px}
+.fgDisk i{display:block;height:100%;border-radius:inherit}
+.fgContent h3{font-size:12px;color:var(--text-secondary);font-weight:600;padding:13px 0 5px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.fgPairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));column-gap:22px}
+.fgSettings .fgSwitch,.fgField{height:36px;padding:0 2px;font-size:13px}
+.fgSwitch i{width:30px;height:17px;border-radius:12px;background:var(--border-hover);padding:3px;flex:none}
+.fgSwitch i:before{content:'';display:block;width:11px;height:11px;background:white;border-radius:50%}
+.fgSwitch[aria-checked=true] i{background:#3488ef}.fgSwitch[aria-checked=true] i:before{transform:translateX(13px)}
+.fgField span{display:grid;grid-template-columns:62px 16px;gap:5px;align-items:center;color:var(--text-secondary);font-size:12px}
+.fgField input{width:100%;font:inherit;text-align:center;padding:4px;color:var(--text-primary);background:var(--bg-input);border:1px solid var(--border);border-radius:6px}

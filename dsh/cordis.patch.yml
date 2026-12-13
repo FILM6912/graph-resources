@@ -1,0 +1,4 @@
+- insert:
+    - id: film-graph-resources
+      name: '@film6912/dsh-graph-resources'
+      config: {}

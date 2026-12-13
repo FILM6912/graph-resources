@@ -1,3 +1,13 @@
+## DeepSeek Harness (DSH)
+
+Clone this repository and select the [dsh](./dsh) directory in **Plugins → Add plugin**. Keep the directory in place while the local plugin is installed. The client is prebuilt for DSH 0.3.0-rc.1. The VS Code extension remains separate.
+
+Graph Resources appears below Workspaces in Standard mode and below Explorer in dsh-remote IDE mode. Open Settings for storage, graph visibility and time range. The source label follows the viewed session's workspace.
+
+Remote monitoring uses dsh-remote mirrors under the default `remote-workspaces` directory with an OpenSSH config alias, verified host key and noninteractive authentication. The Linux host needs Python 3 and `/proc`; NVIDIA metrics require `nvidia-smi`. Opening a remote project runs a read-only sampling process over SSH. Connection failures show an unavailable state instead of substituting local readings.
+
+To rebuild from the shared webview sources, run `npm ci --legacy-peer-deps` and `node build.mjs` in `dsh/build`. The optional Edge smoke test (`node check.mjs`) expects a Ryzen host with NVIDIA graphics. Set `TEST_MIRROR` to a trusted mirror directory to include SSH testing.
+
 # Graph
 - Support for multiple NVIDIA GPUs
 - CPU supports both Windows and Ubuntu.
