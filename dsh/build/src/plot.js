@@ -1,4 +1,4 @@
-import factory from './node_modules/react-plotly.js/factory.js'
+import factory from '../node_modules/react-plotly.js/factory.js'
 import Plotly from 'plotly.js-basic-dist-min'
 const Plot=(factory.default||factory)(Plotly)
 export default function SizedPlot(props){

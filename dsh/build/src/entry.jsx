@@ -1,4 +1,4 @@
-import App from '../../webview-ui/src/App'
+import App from '../../../webview-ui/src/App'
 import {Source,createFeed} from './feed.js'
 import {createPortal} from 'react-dom'
 const id='film-graph-resources'

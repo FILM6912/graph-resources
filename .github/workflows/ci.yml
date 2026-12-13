@@ -1,0 +1,28 @@
+name: Graph Resources
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: dsh/build
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dsh/build/package-lock.json
+      - run: npm ci --legacy-peer-deps
+      - run: node --check ../../extension.js
+      - run: node --test graph.test.mjs
+      - run: node build.mjs
+      - run: node --test graph.test.mjs
